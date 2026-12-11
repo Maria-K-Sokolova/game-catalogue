@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Empty Database";
+}
+
+<div class="container py-5">
+
+    <div class="epic-form-container text-center">
+
+        <div class="mb-4">
+
+            <div class="empty-db-icon">
+                🎮
+            </div>
+
+        </div>
+
+        <h1 class="mb-3">
+            No Games Found
+        </h1>
+
+        <p class="text-secondary mb-4">
+            The game catalog is currently empty.
+        </p>
+
+        <p class="text-secondary">
+            Sign in as Administrator and add your first games to get started.
+        </p>
+
+        <div class="admin-box my-4">
+
+            <h5 class="mb-3">
+                Administrator Account
+            </h5>
+
+            <div class="mb-2">
+                <strong>Email:</strong>
+                admin@admin.com
+            </div>
+
+            <div>
+                <strong>Password:</strong>
+                Admin123456
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <a asp-controller="Game"
+                   asp-action="Create"
+                   class="btn btn-primary btn-lg">
+                + Add First Game
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,244 @@
+﻿@model GameCatalog.Models.Game.GameEditVM
+
+@{
+    ViewData["Title"] = "Edit Game";
+}
+
+<div class="container py-5">
+
+    <div class="epic-form-container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1 class="epic-page-title">
+                ✏️ Edit Game
+            </h1>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-light">
+                ← Back
+            </a>
+
+        </div>
+
+        <div class="epic-form-card">
+
+            <form asp-action="Edit" method="post">
+
+                <input asp-for="Id" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-4">
+                </div>
+
+                <!-- TITLE -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Title"
+                           class="form-label epic-label">
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control epic-input" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- GENRE -->
+
+                <div class="mb-4">
+
+                    <label asp-for="GenreId"
+                           class="form-label epic-label">
+                    </label>
+
+                    <select asp-for="GenreId"
+                            class="form-select epic-input">
+
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <option value="@genre.Id">
+                                @genre.Name
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="GenreId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- DEVELOPER -->
+
+                <div class="mb-4">
+
+                    <label asp-for="DeveloperName"
+                           class="form-label epic-label">
+                    </label>
+
+                    <input asp-for="DeveloperName"
+                           class="form-control epic-input" />
+
+                    <span asp-validation-for="DeveloperName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- PLATFORMS -->
+
+                <div class="mb-4">
+
+                    <label class="form-label epic-label">
+                        Platforms
+                    </label>
+
+                    <select asp-for="SelectedPlatformIds"
+                            class="form-select epic-input"
+                            multiple
+                            size="5">
+
+                        @foreach (var platform in Model.Platforms)
+                        {
+                            <option value="@platform.Id">
+                                @platform.Name
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="SelectedPlatformIds"
+                          class="text-danger">
+                    </span>
+
+                    <small class="text-secondary">
+                        Hold Ctrl to select multiple platforms
+                    </small>
+
+                </div>
+
+                <!-- PICTURE URL -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Picture"
+                           class="form-label epic-label">
+                    </label>
+
+                    <input asp-for="Picture"
+                           class="form-control epic-input"
+                           placeholder="Paste image URL..." />
+
+                    <span asp-validation-for="Picture"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- IMAGE PREVIEW -->
+                @if (!string.IsNullOrWhiteSpace(Model.Picture))
+                {
+                    <div class="mb-4 text-center">
+
+                        <img src="@Model.Picture"
+                             alt="@Model.Title"
+                             class="img-fluid rounded-4 shadow"
+                             style="max-height:350px; object-fit:cover;" />
+
+                    </div>
+                }
+
+                <!-- RELEASE YEAR + PEGI -->
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ReleaseYear"
+                               class="form-label epic-label">
+                        </label>
+
+                        <input asp-for="ReleaseYear"
+                               class="form-control epic-input" />
+
+                        <span asp-validation-for="ReleaseYear"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Pegi"
+                               class="form-label epic-label">
+                        </label>
+
+                        <input asp-for="Pegi"
+                               class="form-control epic-input" />
+
+                        <span asp-validation-for="Pegi"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- RATING -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Rating"
+                           class="form-label epic-label">
+                    </label>
+
+                    <input asp-for="Rating"
+                           class="form-control epic-input"
+                           step="0.1" />
+
+                    <span asp-validation-for="Rating"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="d-flex gap-3 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary flex-grow-1">
+
+                        💾 Save Changes
+
+                    </button>
+
+                    <a asp-action="Index"
+                           class="btn btn-outline-light">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

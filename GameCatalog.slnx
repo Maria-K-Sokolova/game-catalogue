@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GameCatalog.Core/GameCatalog.Core.csproj" />
+  <Project Path="GameCatalog.Infrastructure/GameCatalog.Infrastructure.csproj" />
+  <Project Path="GameCatalog/GameCatalog.csproj" />
+</Solution>

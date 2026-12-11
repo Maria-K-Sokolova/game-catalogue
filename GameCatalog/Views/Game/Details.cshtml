@@ -1,0 +1,230 @@
+﻿@model GameCatalog.Models.Game.GameDetailsVM
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container-fluid game-page py-5">
+
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+
+        <div class="col-lg-8">
+
+            <div class="game-header mb-4">
+
+                <h1>@Model.Title</h1>
+
+                <div class="game-meta">
+
+                    <span class="rating">
+                        ⭐ @Model.Rating / 10
+                    </span>
+
+                    <span class="tag">
+                        @Model.Genre
+                    </span>
+
+                    <span class="tag">
+                        PEGI @Model.Pegi
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- HERO IMAGE -->
+
+            <div class="hero-gallery">
+
+                <img src="@Model.Picture"
+                     class="main-image"
+                     alt="@Model.Title">
+
+            </div>
+
+            <!-- ABOUT -->
+
+            <section class="content-section">
+
+                <h3>About Game</h3>
+
+                <p>
+
+                    <strong>@Model.Title</strong> is a
+                    <strong>@Model.Genre</strong> game developed by
+                    <strong>@Model.Developer</strong>.
+
+                    Released in <strong>@Model.ReleaseYear</strong>,
+                    the game is available on
+                    <strong>@Model.Platforms</strong>.
+
+                </p>
+
+            </section>
+
+            <!-- GAME INFORMATION -->
+
+            <section class="content-section">
+
+                <h3>Game Information</h3>
+
+                <div class="requirements">
+
+                    <div>
+
+                        <h5>Genre</h5>
+
+                        <p>
+                            @Model.Genre
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h5>Platforms</h5>
+
+                        <p>
+                            @Model.Platforms
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RATING -->
+
+            <section class="content-section">
+
+                <h3>Community Rating</h3>
+
+                <div class="achievement-grid">
+
+                    <div class="achievement">
+
+                        <span>
+                            ⭐ @Model.Rating / 10
+                        </span>
+
+                    </div>
+
+                    <div class="achievement">
+
+                        <span>
+                            PEGI @Model.Pegi
+                        </span>
+
+                    </div>
+
+                    <div class="achievement">
+
+                        <span>
+                            @Model.ReleaseYear
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="col-lg-4">
+
+            <div class="purchase-card">
+                <h3 class="mb-4 text-center">
+                    @Model.Title
+                </h3>
+
+                <div class="game-details-list">
+
+                    <div>
+
+                        <span>Developer</span>
+
+                        <strong>
+                            @Model.Developer
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Genre</span>
+
+                        <strong>
+                            @Model.Genre
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Release Year</span>
+
+                        <strong>
+                            @Model.ReleaseYear
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Platforms</span>
+
+                        <strong>
+                            @Model.Platforms
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>PEGI</span>
+
+                        <strong>
+                            @Model.Pegi
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-grid gap-2">
+
+                    <a asp-action="Index"
+                           class="btn btn-outline-light">
+                        Back to Catalog
+                    </a>
+
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <a asp-action="Edit"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-primary">
+                            Edit Game
+                        </a>
+
+                        <a asp-action="Delete"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-outline-danger">
+                            Delete Game
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

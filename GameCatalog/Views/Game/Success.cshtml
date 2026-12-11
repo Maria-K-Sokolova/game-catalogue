@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Success";
+}
+
+<div class="container py-5">
+
+    <div class="epic-form-container text-center">
+
+        <div class="mb-4">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+        </div>
+
+        <h1 class="mb-3">
+            Game Deleted Successfully
+        </h1>
+
+        <p class="text-secondary mb-5">
+            The game has been permanently removed from the catalog.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <a asp-action="Index"
+                   class="btn btn-primary btn-lg px-5">
+                Back to Games
+            </a>
+
+            <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-light btn-lg px-5">
+                Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

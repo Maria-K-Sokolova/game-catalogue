@@ -1,0 +1,296 @@
+﻿@model GameCatalog.Models.Game.GameCatalogVM
+
+@{
+    ViewData["Title"] = "Games";
+}
+
+<div class="container-fluid py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h1 class="fw-bold">Game Catalog</h1>
+            <p class="text-secondary">
+                Explore all games in the collection
+            </p>
+        </div>
+
+        @if (User.IsInRole("Administrator"))
+        {
+            <a asp-action="Create"
+                   class="btn btn-primary btn-lg">
+                + Add Game
+            </a>
+        }
+
+    </div>
+
+    <div class="row">
+
+        <!-- FILTERS -->
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="epic-filter-card p-4">
+
+                <h4 class="mb-4">
+                    Filters
+                </h4>
+
+                <form method="get" asp-action="Index">
+
+                    <div class="mb-4">
+
+                        <label class="form-label text-secondary">
+                            Primary Sort
+                        </label>
+
+                        <select asp-for="PrimarySort"
+                                name="primarySort"
+                                class="form-select epic-input">
+
+                            <option value="Title">Title</option>
+                            <option value="ReleaseYear">Release Year</option>
+                            <option value="Genre">Genre</option>
+                            <option value="Rating">Rating</option>
+                            <option value="Developer">Developer</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label text-secondary">
+                            Secondary Sort
+                        </label>
+
+                        <select asp-for="SecondarySort"
+                                name="secondarySort"
+                                class="form-select epic-input">
+
+                            <option value="Title">Title</option>
+                            <option value="ReleaseYear">Release Year</option>
+                            <option value="Genre">Genre</option>
+                            <option value="Rating">Rating</option>
+                            <option value="Developer">Developer</option>
+
+                        </select>
+
+                    </div>
+
+                    <hr class="border-secondary" />
+
+                    <h6 class="text-secondary mb-3">
+                        Special Filters
+                    </h6>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="filter"
+                               value=""
+                        @(string.IsNullOrEmpty(Model.Filter) ? "checked" : "")>
+
+                        <label class="form-check-label">
+                            All Games
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="filter"
+                               value="TopRated"
+                        @(Model.Filter == "TopRated" ? "checked" : "")>
+
+                        <label class="form-check-label">
+                            Rating Above 8.5
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="filter"
+                               value="RecentPc"
+                        @(Model.Filter == "RecentPc" ? "checked" : "")>
+
+                        <label class="form-check-label">
+                            Recent PC Games
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-4">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="filter"
+                               value="Kids"
+                        @(Model.Filter == "Kids" ? "checked" : "")>
+
+                        <label class="form-check-label">
+                            PEGI Under 12
+                        </label>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Apply Filters
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- GAMES -->
+
+        <div class="col-lg-9">
+
+            @if (!Model.Games.Any())
+            {
+                <div class="alert alert-dark">
+                    No games found.
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+
+                    @foreach (var game in Model.Games)
+                    {
+                        <div class="col-xl-4 col-lg-6">
+
+                             <a asp-controller="Game"
+                                   asp-action="Details"
+                                   asp-route-id="@game.Id"
+                                   class="text-decoration-none text-white"> 
+
+                            <div class="game-card h-100">
+
+                                <img src="@game.Picture"
+                                     alt="@game.Title">
+
+                                <div class="game-info">
+
+                                    <div class="d-flex justify-content-between mb-2">
+
+                                        <span class="badge bg-primary">
+                                            @game.Genre
+                                        </span>
+
+                                        <span class="text-warning fw-bold">
+                                            ⭐ @game.Rating
+                                        </span>
+
+                                    </div>
+
+                                    <h5 class="fw-bold mb-3">
+                                        @game.Title
+                                    </h5>
+
+                                    <div class="small text-secondary">
+                                        Developer
+                                    </div>
+
+                                    <div class="mb-3">
+                                        @game.Developer
+                                    </div>
+
+                                    <div class="small text-secondary">
+                                        Platforms
+                                    </div>
+
+                                    <div class="mb-3">
+                                        @game.Platforms
+                                    </div>
+
+                                    <div class="row text-center mb-4">
+
+                                        <div class="col">
+
+                                            <div class="small text-secondary">
+                                                Year
+                                            </div>
+
+                                            <div class="fw-bold">
+                                                @game.ReleaseYear
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col">
+
+                                            <div class="small text-secondary">
+                                                PEGI
+                                            </div>
+
+                                            <div class="fw-bold">
+                                                @game.Pegi
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+
+                                        <a asp-action="Details"
+                                               asp-route-id="@game.Id"
+                                               class="btn btn-primary">
+                                            View Details
+                                        </a>
+
+                                        @if (User.IsInRole("Administrator"))
+                                        {
+                                            <div class="row g-2">
+
+                                                <div class="col">
+
+                                                    <a asp-action="Edit"
+                                                           asp-route-id="@game.Id"
+                                                           class="btn btn-outline-light w-100">
+                                                        Edit
+                                                    </a>
+
+                                                </div>
+
+                                                <div class="col">
+
+                                                    <a asp-action="Delete"
+                                                           asp-route-id="@game.Id"
+                                                           class="btn btn-outline-danger w-100">
+                                                        Delete
+                                                    </a>
+
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+</div>

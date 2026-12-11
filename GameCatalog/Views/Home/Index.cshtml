@@ -1,0 +1,469 @@
+﻿@using GameCatalog.Models.Home
+@model HomeIndexVM
+
+@{
+    ViewData["Title"] = "GameHub";
+}
+<div class="hero-section">
+
+    <div id="heroCarousel"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="4000">
+
+        <!-- Indicators -->
+
+        <div class="carousel-indicators">
+
+            <button type="button"
+                    data-bs-target="#heroCarousel"
+                    data-bs-slide-to="0"
+                    class="active"
+                    aria-current="true">
+            </button>
+
+            <button type="button"
+                    data-bs-target="#heroCarousel"
+                    data-bs-slide-to="1">
+            </button>
+
+            <button type="button"
+                    data-bs-target="#heroCarousel"
+                    data-bs-slide-to="2">
+            </button>
+
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- Explore Games -->
+
+            <div class="carousel-item active">
+
+                <img src="@Model.FeaturedGame.Picture"
+                     class="hero-img d-block w-100"
+                     alt="@Model.FeaturedGame.Title" />
+
+                <div class="hero-overlay">
+
+                    <div class="hero-content">
+
+                        <span class="badge bg-primary mb-3">
+                            EXPLORE GAMES
+                        </span>
+
+                        <h1>
+                            @Model.FeaturedGame.Title
+                        </h1>
+
+                        <p>
+                            Browse our complete game catalog.
+                        </p>
+
+                        <a asp-controller="Game"
+                               asp-action="Index"
+                               class="btn btn-light btn-lg">
+
+                            Explore
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recent PC Games -->
+            @if (Model.RecentPcGames.Any())
+            {
+                <div class="carousel-item">
+
+                    <img src="@Model.RecentPcGames.First().Picture"
+                         class="hero-img d-block w-100"
+                         alt="@Model.RecentPcGames.First().Title" />
+
+                    <div class="hero-overlay">
+
+                        <div class="hero-content">
+
+                            <span class="badge bg-success mb-3">
+                                TOP PC GAMES
+                            </span>
+
+                            <h1>
+                                @Model.RecentPcGames.First().Title
+                            </h1>
+
+                            <p>
+                                Best PC releases from the last 5 years.
+                            </p>
+
+                            <a asp-controller="Game"
+                                   asp-action="Index"
+                                   asp-route-filter="RecentPc"
+                                   class="btn btn-light btn-lg">
+
+                                View PC Games
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- Kids Games -->
+            @if (Model.KidsGames.Any())
+            {
+                <div class="carousel-item">
+
+                    <img src="@Model.KidsGames.First().Picture"
+                         class="hero-img d-block w-100"
+                         alt="@Model.KidsGames.First().Title" />
+
+                    <div class="hero-overlay">
+
+                        <div class="hero-content">
+
+                            <span class="badge bg-warning text-dark mb-3">
+                                FAMILY FRIENDLY
+                            </span>
+
+                            <h1>
+                                @Model.KidsGames.First().Title
+                            </h1>
+
+                            <p>
+                                Games suitable for younger players (PEGI under 12).
+                            </p>
+
+                            <a asp-controller="Game"
+                                   asp-action="Index"
+                                   asp-route-filter="Kids"
+                                   class="btn btn-light btn-lg">
+
+                                Browse Kids Games
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+        <!-- Previous -->
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"
+                  aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">
+                Previous
+            </span>
+
+        </button>
+
+        <!-- Next -->
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"
+                  aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">
+                Next
+            </span>
+
+        </button>
+
+    </div>
+
+</div>
+ 
+<section class="mt-5">
+
+    <div class="section-header">
+
+        <h2>
+            ⭐ Games Rated Above 8.5
+        </h2>
+
+        <a asp-controller="Game"
+               asp-action="Index"
+               asp-route-filter="TopRated">
+            View All
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var game in Model.TopRatedGames)
+        {
+            <div class="col-lg-2 col-md-4 col-6">
+
+                <a asp-controller="Game"
+                       asp-action="Details"
+                       asp-route-id="@game.Id"
+                       class="text-decoration-none text-white">
+                    <div class="game-card">
+
+                        <img src="@game.Picture">
+
+                        <div class="game-info">
+
+                            <h6>@game.Title</h6>
+
+                            <span>
+                                ⭐ @game.Rating
+                            </span>
+
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+<section class="mt-5">
+
+    <div class="section-header">
+
+        <h2>
+            💻 Recent PC Games
+        </h2>
+
+        <a asp-controller="Game"
+               asp-action="Index"
+               asp-route-filter="RecentPc">
+            View All
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var game in Model.RecentPcGames.Take(4))
+        {
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-controller="Game"
+                       asp-action="Details"
+                       asp-route-id="@game.Id"
+                       class="text-decoration-none text-white">
+
+                    <div class="release-card">
+
+                        <img src="@game.Picture">
+
+                        <div class="release-info">
+
+                            <h5>@game.Title</h5>
+
+                            <p>
+                                @game.ReleaseYear
+                            </p>
+
+                        </div>
+                    
+                    </div>
+                </a>
+            </div>
+        }
+
+    </div>
+
+</section>
+<section class="mt-5">
+
+    <div class="section-header">
+
+        <h2>
+            👨‍👩‍👧‍👦 PEGI under 12
+        </h2>
+
+        <a asp-controller="Game"
+               asp-action="Index"
+               asp-route-filter="Kids">
+            View All
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var game in Model.KidsGames.Take(4))
+        {
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-controller="Game"
+                       asp-action="Details"
+                       asp-route-id="@game.Id"
+                       class="text-decoration-none text-white">
+
+                    <div class="release-card">
+
+                        <img src="@game.Picture">
+
+                        <div class="release-info">
+
+                            <h5>@game.Title</h5>
+
+                            <p>
+                                @game.ReleaseYear
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+@{
+    var firstGenre = Model.TopGamesByGenre.FirstOrDefault();
+
+    if (firstGenre.Value == null || !firstGenre.Value.Any())
+    {
+        return;
+    }
+
+    var featuredGame = firstGenre.Value.First();
+}
+
+<section class="epic-genre-section">
+
+    <div class="row">
+
+        <div class="section-header">
+
+            <h2>
+                🏆 Top Games By Genre
+            </h2>
+
+            <a asp-controller="Game"
+                   asp-action="TopByGenre">
+                View All
+            </a>
+        </div>
+
+        <div class="col-lg-9">
+
+            <div id="featuredGame"
+                 class="epic-hero">
+
+                <img id="heroImage"
+                     src="@featuredGame.Picture"
+                     alt="@featuredGame.Title">
+
+                <div class="hero-overlay">
+
+                    <div>
+
+                        <span id="heroGenre"
+                              class="hero-genre">
+                            @firstGenre.Key
+                        </span>
+
+                        <h1 id="heroTitle">
+                            @featuredGame.Title
+                        </h1>
+
+                        <div id="heroRating">
+                            ⭐ @featuredGame.Rating
+                        </div>
+
+                    </div>
+
+                    <a id="heroLink"
+                           asp-controller="Game"
+                           asp-action="Details"
+                           asp-route-id="@featuredGame.Id"
+                           class="btn btn-light btn-lg">
+
+                        View Game
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GENRES -->
+
+        <div class="col-lg-3">
+
+            <div class="genre-selector">
+
+                @foreach (var genre in Model.TopGamesByGenre)
+                {
+                    var topGame = genre.Value.FirstOrDefault();
+
+                    if (topGame == null)
+                    {
+                        continue;
+                    }
+
+                    var safeTitle = topGame.Title.Replace("'", "\\'");
+                    
+
+                    <div class="genre-item"
+                         onclick="changeGenre(
+                        '@genre.Key',
+                        '@safeTitle',
+                        '@topGame.Picture',
+                        '@topGame.Rating',
+                        '@topGame.Id'
+                        )">
+
+                        <img src="@topGame.Picture"
+                             alt="@topGame.Title">
+
+                        <div>
+
+                            <div class="genre-name">
+                                @genre.Key
+                            </div>
+
+                            <small>
+                                @topGame.Title
+                            </small>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

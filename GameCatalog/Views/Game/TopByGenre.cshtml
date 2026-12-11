@@ -1,0 +1,75 @@
+﻿@model Dictionary<string, List<GameCatalog.Models.Game.GameIndexVM>>
+
+@{
+    ViewData["Title"] = "Top Games By Genre";
+}
+
+<div class="container-fluid py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h1 class="fw-bold">🏆 Top 3 Games By Genre</h1>
+
+            <p class="text-secondary">
+                Highest rated games for every genre
+            </p>
+        </div>
+
+        <a asp-action="Index"
+               class="btn btn-outline-light">
+            ← Back to Catalog
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        @foreach (var genre in Model)
+        {
+            <div class="col-lg-4 mb-4">
+
+                <div class="epic-panel h-100">
+
+                    <h3 class="mb-4">
+                        @genre.Key
+                    </h3>
+
+                    @foreach (var game in genre.Value)
+                    {
+                        <a asp-controller="Game"
+                               asp-action="Details"
+                               asp-route-id="@game.Id"
+                               class="text-decoration-none text-white">
+                            <div class="mini-card mb-3">
+
+                                <img src="@game.Picture" />
+
+                                <div>
+
+                                    <h6 class="mb-1">
+                                        @game.Title
+                                    </h6>
+
+                                    <small class="text-secondary">
+                                        @game.Developer
+                                    </small>
+
+                                    <div class="text-warning">
+                                        ⭐ @game.Rating
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

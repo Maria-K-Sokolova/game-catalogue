@@ -1,0 +1,120 @@
+﻿@model GameCatalog.Models.Game.GameDeleteVM
+
+@{
+    ViewData["Title"] = "Delete Game";
+}
+
+<div class="container py-5">
+
+    <div class="epic-form-container">
+
+        <div class="epic-delete-card">
+
+            <div class="epic-delete-header">
+
+                <h1>
+                    ⚠ Delete Game
+                </h1>
+
+                <p>
+                    This action cannot be undone.
+                </p>
+
+            </div>
+
+            <div class="alert epic-warning">
+
+                Are you sure you want to permanently remove this game
+                from the catalog?
+
+            </div>
+
+            <div class="row align-items-center">
+
+                <!-- IMAGE -->
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+
+                    <img src="@Model.Picture"
+                         alt="@Model.Title"
+                         class="img-fluid epic-delete-image" />
+
+                </div>
+
+                <!-- DETAILS -->
+
+                <div class="col-lg-8">
+
+                    <h2 class="mb-4">
+                        @Model.Title
+                    </h2>
+
+                    <div class="details-grid">
+
+                        <div>
+                            <span>Genre</span>
+                            <strong>@Model.Genre</strong>
+                        </div>
+
+                        <div>
+                            <span>Developer</span>
+                            <strong>@Model.Developer</strong>
+                        </div>
+
+                        <div>
+                            <span>Platforms</span>
+                            <strong>@Model.Platforms</strong>
+                        </div>
+
+                        <div>
+                            <span>Release Year</span>
+                            <strong>@Model.ReleaseYear</strong>
+                        </div>
+
+                        <div>
+                            <span>PEGI</span>
+                            <strong>@Model.Pegi</strong>
+                        </div>
+
+                        <div>
+                            <span>Rating</span>
+                            <strong>⭐ @Model.Rating</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <form asp-action="Delete" method="post">
+
+                <input asp-for="Id" type="hidden" />
+
+                <div class="d-flex gap-3">
+
+                    <button type="submit"
+                            class="btn epic-btn-danger flex-grow-1">
+
+                        🗑 Delete Permanently
+
+                    </button>
+
+                    <a asp-action="Index"
+                           class="btn btn-outline-light">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
